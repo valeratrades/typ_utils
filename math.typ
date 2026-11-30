@@ -10,6 +10,7 @@
 #let DL = math.op("DL")
 #let Met = math.op([*Met*]) // for metric space
 #let LD = math.op("LD")
+#let sgn = math.op("sgn")
 #let Vect = math.op("Vect")
 #let GL = math.op("GL")
 #let Mat = math.op("Mat")
