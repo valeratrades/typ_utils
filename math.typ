@@ -91,6 +91,7 @@
   #show: shorthands.with(($..=$, $..#h(0pt)=#h(0pt)$))
   #show: style.lints
   #show math.equation: set block(breakable: true)
+  #show regex("[∧∨]"): it => context text(stroke: 0.45pt + text.fill, it) // connectives mark block boundaries in long formulas
   // centred only once rows sync on 2+ columns; a single chain reads easier from the margin
   #show math.equation.where(block: true): it => {
     let kids = if it.body.has("children") { it.body.children } else { (it.body,) }
