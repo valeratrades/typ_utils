@@ -1,5 +1,8 @@
 /* `html-paper` default sheet: screen-reading counterpart of a print paper layout, one centered measure. */
 html { font-size: 19px; -webkit-text-size-adjust: 100%; color-scheme: light dark; }
+/* `<html data-theme=light|dark>` overrides the OS preference, for a page that offers its own toggle. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 body {
   max-width: 40em;
   margin: 3rem auto 6rem;
@@ -38,9 +41,16 @@ table {
 }
 th, td { border: 1px solid #ddd; padding: 0.35em 0.7em; white-space: nowrap; }
 
+/* typst frames are drawn for a light page, so in dark they keep a light card under them */
 @media (prefers-color-scheme: dark) {
-  body { color: #d9dce1; background: #14171c; }
-  a { color: #7aa7ff; }
-  figure > :is(figcaption, div:last-child) { color: #9aa1ab; }
-  th, td { border-color: #3a3f47; }
+  :root:not([data-theme="light"]) body { color: #d9dce1; background: #14171c; }
+  :root:not([data-theme="light"]) a { color: #7aa7ff; }
+  :root:not([data-theme="light"]) figure > :is(figcaption, div:last-child) { color: #9aa1ab; }
+  :root:not([data-theme="light"]) :is(th, td) { border-color: #3a3f47; }
+  :root:not([data-theme="light"]) figure > svg { background: #fdfdfc; border-radius: 4px; }
 }
+:root[data-theme="dark"] body { color: #d9dce1; background: #14171c; }
+:root[data-theme="dark"] a { color: #7aa7ff; }
+:root[data-theme="dark"] figure > :is(figcaption, div:last-child) { color: #9aa1ab; }
+:root[data-theme="dark"] :is(th, td) { border-color: #3a3f47; }
+:root[data-theme="dark"] figure > svg { background: #fdfdfc; border-radius: 4px; }

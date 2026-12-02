@@ -61,7 +61,7 @@
   let md = state("md", (lbl: none, eat: false))
   show regex("\\[[^\\]]+\\]\\("): it => md.update((lbl: it.text.slice(1, -2), eat: false))
   // autolinks only (body text == dest); grafted links have body == label, so they pass untouched
-  show link: it => if it.body.func() != text or it.body.text != str(it.dest) { it } else {
+  show link: it => if type(it.dest) != str or it.body.func() != text or it.body.text != it.dest { it } else {
     context { let l = md.get().lbl; if l == none { it } else { link(it.dest, l) } } + md.update(s => (lbl: none, eat: s.lbl != none))
   }
   show ref: it => context { let l = md.get().lbl; if l == none { it } else { link(it.target, l) } } + md.update(s => (lbl: none, eat: s.lbl != none))
