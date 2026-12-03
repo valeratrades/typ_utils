@@ -92,6 +92,18 @@
   }
 
   #show: md-parity-prelude.with(img: img)
+  // `@::x` inverts the `::` naming above: x under the nearest enclosing heading that has it. Matched as text: typst only lexes a ref starting on an identifier char
+  #show regex("@::[a-z0-9._:-]*[a-z0-9]"): it => {
+    context {
+      let scopes = query(figure.where(kind: "heading").before(here()))
+      let scope = if scopes == () { () } else { str(scopes.last().label).split(".") }
+      let key(n) = (..scope.slice(0, n), it.text.slice(3)).join(".")
+      let n = scope.len()
+      while n > 0 and (query(label(scope.slice(0, n).join("."))) == () or query(label(key(n))) == ()) { n -= 1 }
+      assert(n > 0, message: it.text + ": no enclosing heading of " + repr(scope.join(".")) + " has it")
+      ref(label(key(n)))
+    }
+  }
   #show: math-notes-prelude
   #set page(margin: (y: 0.2cm)) //Q: was `0cm` before, but I'm trying to make a pagebreak not be less then literally space between line_1\n\nline_2
   #set text(fallback: false)
