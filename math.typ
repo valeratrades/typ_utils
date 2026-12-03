@@ -10,6 +10,8 @@
 #let DL = math.op("DL")
 #let Met = math.op([*Met*]) // for metric space
 #let LD = math.op("LD")
+#let EVT = math.op("EVT")
+#let IVT = math.op("IVT")
 #let sgn = math.op("sgn")
 #let Vect = math.op("Vect")
 #let GL = math.op("GL")
@@ -19,7 +21,7 @@
 #let False = math.op("False")
 #let True = math.op("True")
 #let Prop = math.op("Prop")
-#let sorry = math.op("sorry")
+#let sorry = math.op("TODO")  
 #let tab = $wide$
 #let goal = $tack.r$
 #let thus = $therefore$
@@ -29,17 +31,24 @@
 #let span = math.op("span")
 #let use = math.op("use")
 #let ring = math.op("ring")
-#let Im = math.op("Im") // by default they use a symbol for this, which is not commonly used in practice
+
+// for French interop. International are lowercase by default. {{{1
+#let Im = math.op("Im")
+#let Ker = math.op("Ker")
+//,}}}1
+
 #let self = $bold("self")$
 #let grad = $attach(limits("grad"), t: stretch(arrow,size:#2.5em))$ // black magic to have a larger arrow
 #let rank = math.op("rank") //Q: not sure we need this when we have `rg` defined
 #let rg = math.op("rg")
+#let int = $integral$
 #let eps = $epsilon$
 #let ERR = $overline(RR)$ // ℝ ∪ {-∞, +∞}
 #let ENN = $overline(NN)$ // ℕ ∪ {∞}
 // ℂ ∪ {∞} is `hat(CC)` (Lean: `OnePoint ℂ`): a single unordered ∞, so not an `overline` sibling
 #let surj = $arrow.r.twohead$
 #let inj = $arrow.r.hook$
+#let over = $circle.small$ //Q: is this good word to use? Also not sure which version of rendering is better
 #let after = $space circle.small space$
 #let Maj(x) = $op("Maj") (#x)$
 #let Sub(x) = $op("Sub") (#x)$
