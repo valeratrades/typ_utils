@@ -85,6 +85,7 @@
       let segs = str(it.target).split(".")
       let n = 0
       while n < calc.min(scope.len(), segs.len() - 1) and scope.at(n) == segs.at(n) { n += 1 } // key prefix shared with the current heading becomes `::`; the target's own tail always shows
+      while n > 0 and query(label(segs.slice(0, n).join("."))) == () { n -= 1 } // `.` inside heading text isn't a scope boundary
       let name = segs.slice(n).join(".").replace("-", " ")
       link(it.target, if n == 0 { name } else { "::" + name })
     } }
