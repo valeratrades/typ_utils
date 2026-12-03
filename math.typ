@@ -24,6 +24,7 @@
 #let goal = $tack.r$
 #let thus = $therefore$
 #let hence = $therefore$
+#let qed = [#h(1fr) $qed$]
 #let smul = $circle.filled.small$
 #let span = math.op("span")
 #let use = math.op("use")
