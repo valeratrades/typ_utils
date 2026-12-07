@@ -6,6 +6,7 @@
 #let rw(x) = $op("rw") [#x]$
 #let rel(x) = $op("rel") [#x]$
 #let simp(x) = $op("simp") [#x]$
+#let dom(x) = $op("dom") (#x)$
 #let ball(x,y) = $op("ball") [#x, #y]$
 #let DL = math.op("DL")
 #let Met = math.op([*Met*]) // for metric space
@@ -41,8 +42,9 @@
 #let grad = $attach(limits("grad"), t: stretch(arrow,size:#2.5em))$ // black magic to have a larger arrow
 #let rank = math.op("rank") //Q: not sure we need this when we have `rg` defined
 #let rg = math.op("rg")
-#let int = $integral$
+#let it = $integral$
 #let eps = $epsilon$
+#let Eps = $Epsilon$
 #let ERR = $overline(RR)$ // ℝ ∪ {-∞, +∞}
 #let ENN = $overline(NN)$ // ℕ ∪ {∞}
 // ℂ ∪ {∞} is `hat(CC)` (Lean: `OnePoint ℂ`): a single unordered ∞, so not an `overline` sibling
