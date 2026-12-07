@@ -44,7 +44,7 @@
   }
 
   show link: set text(fill: blue.darken(20%))
-  show link: underline
+  show link: it => context if target() == "html" { it } else { underline(it) } // browsers style links themselves
 
   // math mode drops `super`, so the raise is explicit; the inner rule strips the one text mode adds
   set footnote(numbering: n => text(size: 0.7em, baseline: -0.35em, fill: blue.darken(20%), str(n)))
