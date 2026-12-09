@@ -16,7 +16,7 @@ $x ..= 2$ -- see @ex-i.1.a
 
 ## Installation (nix)
 
-Outside Typst Universe, [v_flakes](https://github.com/valeratrades/v_flakes)' typ module vendors it from source:
+Outside Typst Universe, [v_flakes](https://github.com/EV-Main/v_flakes)' typ module vendors it from source:
 
 ```nix
 inputs.typ_utils = { url = "github:valeratrades/typ_utils?ref=v0.6.0"; flake = false; };
