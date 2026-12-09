@@ -1,5 +1,5 @@
 {
-  inputs.v_flakes.url = "github:valeratrades/v_flakes?ref=v1.6";
+  inputs.v_flakes.url = "github:EV-Main/v_flakes?ref=v1.6";
 
   outputs = { self, v_flakes }:
     v_flakes.flake-utils.lib.eachDefaultSystem (system:
